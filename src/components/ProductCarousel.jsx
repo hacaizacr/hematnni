@@ -13,7 +13,7 @@ const ProductCarousel = () => {
     fetchProducts();
   }, [fetchProducts]);
 
-  const displayProducts = products.filter(p => p.type !== "Repuesto");
+  const displayProducts = products.filter(p => p.type !== "Repuesto" && p.isActive !== false);
 
   return (
     <section id="catalogo" className="py-24 relative overflow-hidden min-h-[600px]">

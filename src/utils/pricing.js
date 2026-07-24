@@ -4,6 +4,7 @@ export const wholesalePricingDB = {
   "death-row": { base: 8.00, tier5: 7.00, tier10: 6.70, tier30: 6.40 },
   "dummy-vape": { base: 9.00, tier5: 7.20, tier10: 6.80, tier30: 6.20 },
   "tyson": { base: 9.00, tier5: 7.20, tier10: 6.80, tier30: 6.20 },
+  "moti-play-bar": { base: 8.00, tier5: 7.00, tier10: 6.70, tier30: 6.40 },
   "moti-duo": { base: 10.00, tier5: 7.70, tier10: 7.30, tier30: 6.90 },
   "rab-beats": { base: 11.00, tier5: 7.90, tier10: 7.60, tier30: 7.10 },
   "chris-brown": { base: 12.00, tier5: 8.20, tier10: 7.90, tier30: 7.50 },
