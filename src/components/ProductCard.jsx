@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShoppingCart, Plus } from 'lucide-react';
 import useCartStore from '../store/useCartStore';
+import JsonLdProduct from './JsonLdProduct';
 
 const ProductCard = ({ product }) => {
   const { addToCart, openCart } = useCartStore();
@@ -75,6 +76,8 @@ const ProductCard = ({ product }) => {
   return (
     <div className={`relative group w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl sm:rounded-3xl p-3 sm:p-6 overflow-hidden transition-all duration-300 flex flex-col h-full min-h-[300px] sm:min-h-[460px] ${isVisualmenteAgotado ? 'opacity-50' : 'hover:bg-white/10'}`}>
       
+      <JsonLdProduct product={product} isAvailable={isEquipoDisponible} />
+
       {/* Badge de Puffs */}
       <div className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10">
         <span className={`inline-block px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold text-white shadow-lg bg-gradient-to-r ${badgeGradientClasses}`}>
@@ -96,7 +99,7 @@ const ProductCard = ({ product }) => {
         {product.image ? (
           <img 
             src={product.image} 
-            alt={product.name} 
+            alt={`Vape ${product.name}, ${product.shortDescription ? product.shortDescription.toLowerCase() : 'dispositivo de alta gama'}`}
             width="200"
             height="200"
             loading="lazy"
