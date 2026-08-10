@@ -3,7 +3,7 @@ import { ArrowRight, Briefcase, ShoppingCart, RefreshCcw, Tag } from 'lucide-rea
 
 const Wholesale = () => {
   const phoneNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '593999227426';
-  const defaultMessage = 'Hola Hematnni, tengo un negocio y quiero acceder a la lista de precios mayoristas en PDF.';
+  const defaultMessage = 'Hola Hematnni, tengo un negocio y quiero acceder a la lista de precios mayoristas.';
 
   const handleWholesaleClick = () => {
     const encodedMessage = encodeURIComponent(defaultMessage);
@@ -102,13 +102,13 @@ const Wholesale = () => {
         {/* Call to Action - PDF */}
         <div className="max-w-2xl mx-auto bg-slate-900/50 border border-orange-500/20 rounded-3xl p-8 text-center backdrop-blur-sm">
           <p className="text-gray-300 font-medium mb-6">
-            ¿Prefieres revisar los márgenes detallados? Solicita nuestro catálogo en PDF vía WhatsApp.
+            ¿Prefieres revisar los márgenes detallados? Solicita nuestro catálogo vía WhatsApp.
           </p>
           <button 
             onClick={handleWholesaleClick}
             className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-full text-white bg-gradient-to-r from-orange-600 to-yellow-500 hover:from-orange-500 hover:to-yellow-400 transition-all shadow-[0_0_30px_rgba(249,115,22,0.3)] hover:shadow-[0_0_40px_rgba(249,115,22,0.5)] hover:scale-[1.02] active:scale-95"
           >
-            Solicitar Catálogo Mayorista
+            Solicita nuestro catálogo vía WhatsApp
             <ArrowRight className="ml-2 w-5 h-5" />
           </button>
         </div>

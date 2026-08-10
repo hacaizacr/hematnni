@@ -30,10 +30,10 @@ function App() {
         <Hero />
         <TrustBadges />
         <ProductCarousel />
-        <Education />
-        <Shipping />
-        <FAQ />
         <Wholesale />
+        <Shipping />
+        <Education />
+        <FAQ />
         <WebServicesCTA />
       </main>
       <Footer />
