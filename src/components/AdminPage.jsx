@@ -437,7 +437,7 @@ const AdminPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-white"
-                placeholder="admin@hematnni.com"
+                placeholder="Ingresa tu correo"
                 autoComplete="email"
               />
             </div>
@@ -453,7 +453,7 @@ const AdminPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-white"
-                placeholder="••••••••"
+                placeholder="Ingresa tu contraseña"
                 autoComplete="current-password"
               />
             </div>
