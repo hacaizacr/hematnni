@@ -15,6 +15,9 @@ import {
   X,
   Image as ImageIcon,
   Lock,
+  Layers,
+  Maximize2,
+  Scan,
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import {
@@ -56,7 +59,7 @@ const EMPTY_FORM = {
 const AdminPage = () => {
   const [session, setSession] = useState(null);
   const [authChecking, setAuthChecking] = useState(true);
-  const [roleChecking, setRoleChecking] = useState(false);
+  const [verifiedUserId, setVerifiedUserId] = useState(null);
   const [isAuthorizedAdmin, setIsAuthorizedAdmin] = useState(false);
 
   // Login form state
@@ -125,9 +128,6 @@ const AdminPage = () => {
     const init = async () => {
       const { data: { session: currentSession } } = await supabase.auth.getSession();
       if (!mounted) return;
-      if (currentSession?.user?.id) {
-        setRoleChecking(true);
-      }
       setSession(currentSession);
       setAuthChecking(false);
     };
@@ -136,9 +136,6 @@ const AdminPage = () => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!mounted) return;
-      if (nextSession?.user?.id) {
-        setRoleChecking(true);
-      }
       setSession(nextSession);
     });
 
@@ -156,18 +153,17 @@ const AdminPage = () => {
     let cancelled = false;
 
     if (!currentUserId) {
+      setVerifiedUserId(null);
       setIsAuthorizedAdmin(false);
-      setRoleChecking(false);
       setProducts([]);
       return;
     }
 
     const verifyAndLoad = async () => {
-      setRoleChecking(true);
       const ok = await checkAdminRole(currentUserId);
       if (cancelled) return;
       setIsAuthorizedAdmin(ok);
-      setRoleChecking(false);
+      setVerifiedUserId(currentUserId);
       if (ok) {
         loadProducts();
       }
@@ -422,7 +418,8 @@ const AdminPage = () => {
   }
 
   // --- Verificando sesión o permisos de administrador ---
-  if (authChecking || (session && roleChecking)) {
+  const isVerifyingRole = Boolean(currentUserId && verifiedUserId !== currentUserId);
+  if (authChecking || isVerifyingRole) {
     return (
       <div className="min-h-screen bg-[#070b14] flex items-center justify-center text-white">
         <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
@@ -604,20 +601,60 @@ const AdminPage = () => {
         )}
 
         {/* Guía rápida */}
-        <div className="mb-6 bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold text-orange-400 mb-1">Reglas rápidas para subir imágenes</h2>
-            <p className="text-xs text-gray-300 leading-relaxed">
-              1) <strong>Fondo transparente</strong> (PNG o WebP sin fondo). ·{' '}
-              2) <strong>Encuadre cuadrado</strong> (ideal 800×800 px o 1000×1000 px) centrado. ·{' '}
-              3) <strong>Solo el equipo</strong>, sin textos ni precios encima.{' '}
-              <span className="text-gray-400">Al subirlas, el sistema las comprime automáticamente a WebP.</span>
-            </p>
+        <section className="mb-8 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                <span className="inline-block w-2 h-2 rounded-full bg-orange-400" />
+                Guía rápida para subir imágenes
+              </h2>
+              <p className="text-xs text-gray-400 mt-0.5">
+                Se comprimen y convierten a WebP automáticamente al subirlas.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-xs font-semibold text-orange-300">
+              {products.length} {products.length === 1 ? 'producto' : 'productos'}
+            </span>
           </div>
-          <div className="text-xs text-gray-400 shrink-0">
-            Total: <strong className="text-white">{products.length}</strong> productos
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+              <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
+                <Layers className="w-4 h-4 text-orange-400" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-white">Fondo transparente</p>
+                <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
+                  Sube PNG o WebP recortado, sin fondo blanco.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+              <div className="w-8 h-8 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center shrink-0">
+                <Maximize2 className="w-4 h-4 text-yellow-400" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-white">Formato cuadrado (1:1)</p>
+                <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
+                  Ideal 800×800 px o 1000×1000 px, bien centrado.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+                <Scan className="w-4 h-4 text-amber-400" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-white">Solo el equipo</p>
+                <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
+                  Sin precios ni textos; la tarjeta los añade sola.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Lista de productos */}
         {loadingProducts ? (
