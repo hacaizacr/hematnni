@@ -56,6 +56,7 @@ const EMPTY_FORM = {
 const AdminPage = () => {
   const [session, setSession] = useState(null);
   const [authChecking, setAuthChecking] = useState(true);
+  const [roleChecking, setRoleChecking] = useState(false);
   const [isAuthorizedAdmin, setIsAuthorizedAdmin] = useState(false);
 
   // Login form state
@@ -124,41 +125,60 @@ const AdminPage = () => {
     const init = async () => {
       const { data: { session: currentSession } } = await supabase.auth.getSession();
       if (!mounted) return;
-      setSession(currentSession);
       if (currentSession?.user?.id) {
-        const ok = await checkAdminRole(currentSession.user.id);
-        if (!mounted) return;
-        setIsAuthorizedAdmin(ok);
-        if (ok) {
-          await loadProducts();
-        }
+        setRoleChecking(true);
       }
+      setSession(currentSession);
       setAuthChecking(false);
     };
 
     init();
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!mounted) return;
-      setSession(nextSession);
       if (nextSession?.user?.id) {
-        const ok = await checkAdminRole(nextSession.user.id);
-        if (!mounted) return;
-        setIsAuthorizedAdmin(ok);
-        if (ok) {
-          loadProducts();
-        }
-      } else {
-        setIsAuthorizedAdmin(false);
-        setProducts([]);
+        setRoleChecking(true);
       }
+      setSession(nextSession);
     });
 
     return () => {
       mounted = false;
       subscription.unsubscribe();
     };
-  }, [checkAdminRole, loadProducts]);
+  }, []);
+
+  const currentUserId = session?.user?.id || null;
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+
+    let cancelled = false;
+
+    if (!currentUserId) {
+      setIsAuthorizedAdmin(false);
+      setRoleChecking(false);
+      setProducts([]);
+      return;
+    }
+
+    const verifyAndLoad = async () => {
+      setRoleChecking(true);
+      const ok = await checkAdminRole(currentUserId);
+      if (cancelled) return;
+      setIsAuthorizedAdmin(ok);
+      setRoleChecking(false);
+      if (ok) {
+        loadProducts();
+      }
+    };
+
+    verifyAndLoad();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUserId, checkAdminRole, loadProducts]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -401,8 +421,8 @@ const AdminPage = () => {
     );
   }
 
-  // --- Verificando sesión ---
-  if (authChecking) {
+  // --- Verificando sesión o permisos de administrador ---
+  if (authChecking || (session && roleChecking)) {
     return (
       <div className="min-h-screen bg-[#070b14] flex items-center justify-center text-white">
         <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
