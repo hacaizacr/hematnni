@@ -17,6 +17,14 @@ export const GRADIENT_OPTIONS = [
   { key: 'gradient-rainbow', label: 'Arcoíris', cardClass: 'bg-gradient-to-br from-yellow-400 via-pink-500 to-cyan-400', badgeClass: 'from-yellow-400 via-pink-500 to-cyan-400' },
   { key: 'gradient-teal-black', label: 'Turquesa / Negro', cardClass: 'bg-gradient-to-br from-teal-400 to-slate-900', badgeClass: 'from-teal-400 to-slate-900' },
   { key: 'gradient-violet-dark', label: 'Violeta / Oscuro', cardClass: 'bg-gradient-to-br from-violet-600 to-gray-900', badgeClass: 'from-violet-500 to-indigo-500' },
+  { key: 'gradient-gold-amber', label: 'Dorado / Ámbar', cardClass: 'bg-gradient-to-br from-amber-400 to-orange-600', badgeClass: 'from-amber-400 to-orange-600' },
+  { key: 'gradient-rose-gold', label: 'Oro Rosa', cardClass: 'bg-gradient-to-br from-rose-300 to-amber-500', badgeClass: 'from-rose-400 to-amber-500' },
+  { key: 'gradient-indigo-cyan', label: 'Índigo / Cian', cardClass: 'bg-gradient-to-br from-indigo-600 to-cyan-400', badgeClass: 'from-indigo-600 to-cyan-400' },
+  { key: 'gradient-lime-emerald', label: 'Lima / Esmeralda', cardClass: 'bg-gradient-to-br from-lime-400 to-emerald-600', badgeClass: 'from-lime-500 to-emerald-600' },
+  { key: 'gradient-crimson-violet', label: 'Carmesí / Violeta', cardClass: 'bg-gradient-to-br from-rose-600 to-violet-700', badgeClass: 'from-rose-600 to-violet-700' },
+  { key: 'gradient-ice-blue', label: 'Hielo / Azul', cardClass: 'bg-gradient-to-br from-sky-300 to-blue-600', badgeClass: 'from-sky-400 to-blue-600' },
+  { key: 'gradient-peach-pink', label: 'Durazno / Fucsia', cardClass: 'bg-gradient-to-br from-orange-300 to-pink-600', badgeClass: 'from-orange-400 to-pink-600' },
+  { key: 'gradient-slate-silver', label: 'Grafito / Plata', cardClass: 'bg-gradient-to-br from-slate-800 to-slate-400', badgeClass: 'from-slate-700 to-slate-400' },
 ];
 
 export const PRODUCT_TYPES = ['All-in-One', 'Modular (Base)', 'Repuesto'];

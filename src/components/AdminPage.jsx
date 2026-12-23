@@ -76,7 +76,6 @@ const AdminPage = () => {
   // Editor modal / drawer state
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
-  const [slugTouched, setSlugTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploadingMain, setUploadingMain] = useState(false);
   const [uploadingEssence, setUploadingEssence] = useState(false);
@@ -208,7 +207,6 @@ const AdminPage = () => {
       ? Math.max(...products.map((p) => Number(p.sortOrder) || 0)) + 1
       : 1;
     setForm({ ...EMPTY_FORM, sortOrder: nextOrder });
-    setSlugTouched(false);
     setMainUploadInfo(null);
     setEssenceUploadInfo(null);
     setEditing(true);
@@ -239,7 +237,6 @@ const AdminPage = () => {
       isEsenciaDisponible: product.isEsenciaDisponible !== false,
       sortOrder: Number(product.sortOrder) || 0,
     });
-    setSlugTouched(true);
     setMainUploadInfo(null);
     setEssenceUploadInfo(null);
     setEditing(true);
@@ -248,7 +245,7 @@ const AdminPage = () => {
   const handleFieldChange = (field, value) => {
     setForm((prev) => {
       const next = { ...prev, [field]: value };
-      if (field === 'name' && !slugTouched) {
+      if (field === 'name' && !prev.id) {
         next.slug = slugify(value);
       }
       return next;
@@ -852,23 +849,24 @@ const AdminPage = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-300 mb-1">Slug (identificador único)</label>
+                    <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-400 mb-1">
+                      <Lock className="w-3 h-3" />
+                      Slug (automático, solo lectura)
+                    </label>
                     <input
                       type="text"
-                      required
+                      readOnly
+                      disabled
                       value={form.slug}
-                      onChange={(e) => {
-                        setSlugTouched(true);
-                        handleFieldChange('slug', slugify(e.target.value));
-                      }}
-                      placeholder="ej-nimbox"
-                      className="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-sm font-mono text-gray-300"
+                      placeholder="Se genera con el nombre"
+                      title="Identificador interno bloqueado para proteger la base de datos."
+                      className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm font-mono text-gray-500 cursor-not-allowed select-all"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                  <div className="sm:col-span-6">
                     <label className="block text-xs font-semibold text-gray-300 mb-1">Tipo</label>
                     <select
                       value={form.type}
@@ -886,7 +884,7 @@ const AdminPage = () => {
                       ))}
                     </select>
                   </div>
-                  <div>
+                  <div className="sm:col-span-4">
                     <label className="block text-xs font-semibold text-gray-300 mb-1">Puffs</label>
                     <input
                       type="text"
@@ -896,7 +894,7 @@ const AdminPage = () => {
                       className="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-sm"
                     />
                   </div>
-                  <div>
+                  <div className="sm:col-span-2">
                     <label className="block text-xs font-semibold text-gray-300 mb-1">Orden</label>
                     <input
                       type="number"
@@ -1041,6 +1039,11 @@ const AdminPage = () => {
                       </span>
                     )}
                   </div>
+                  {!form.name.trim() && (
+                    <p className="text-[11px] text-gray-400 mt-1.5">
+                      Tip: escribe primero el nombre del producto para que la foto se guarde con un nombre ordenado automáticamente.
+                    </p>
+                  )}
                   {mainUploadInfo && (
                     <p className={`text-xs mt-2 ${mainUploadInfo.hasTransparency ? 'text-emerald-400' : 'text-amber-400'}`}>
                       {mainUploadInfo.hasTransparency
