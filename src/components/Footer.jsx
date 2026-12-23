@@ -16,6 +16,7 @@ const FacebookIcon = ({ className }) => (
 );
 
 const Footer = () => {
+  const phoneNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '593999227426';
   return (
     <footer id="contacto" className="bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black relative overflow-hidden text-gray-300">
       
@@ -56,7 +57,7 @@ const Footer = () => {
               <a href="#" className="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
                 <FacebookIcon className="w-6 h-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-[#25D366] transition-colors" aria-label="WhatsApp">
+              <a href={`https://wa.me/${phoneNumber}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#25D366] transition-colors" aria-label="WhatsApp">
                 <MessageCircle className="w-6 h-6" />
               </a>
             </div>
@@ -93,7 +94,7 @@ const Footer = () => {
               <li>
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 shrink-0 text-yellow-500" />
-                  <a href="https://wa.me/593999227426" className="hover:text-white transition-colors text-lg font-medium">
+                  <a href={`https://wa.me/${phoneNumber}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-lg font-medium">
                     +593 99 922 7426
                   </a>
                 </div>

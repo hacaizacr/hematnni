@@ -22,12 +22,6 @@ const useCartStore = create((set, get) => ({
 
   // Obtener productos desde la fuente (API o local)
   fetchProducts: async () => {
-    set({ isLoading: true });
-    
-    // Simulamos latencia de red para demostrar la arquitectura asíncrona
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    // Aquí iría el fetch real: const res = await fetch('/api/v1/products');
     set({ products: productsData, isLoading: false });
   },
 
@@ -49,7 +43,7 @@ const useCartStore = create((set, get) => ({
   // Actualizar cantidad específica
   updateQuantity: (productId, quantity) => {
     set((state) => ({
-      cart: quantity === 0 
+      cart: quantity <= 0
         ? state.cart.filter((item) => item.id !== productId)
         : state.cart.map((item) => item.id === productId ? { ...item, quantity } : item)
     }));

@@ -19,7 +19,7 @@ const Navbar = () => {
               width="160"
               height="40"
               className="h-12 lg:h-16 w-auto" 
-              fetchpriority="high" 
+              fetchPriority="high" 
             />
           </div>
           
@@ -43,7 +43,7 @@ const Navbar = () => {
               >
                 <ShoppingCart className="w-5 h-5" />
                 {cartItemCount > 0 && (
-                  <span className="absolute 0 top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-[10px] font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/4 bg-orange-500 rounded-full shadow-lg">
+                  <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-[10px] font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/4 bg-orange-500 rounded-full shadow-lg">
                     {cartItemCount}
                   </span>
                 )}
@@ -60,7 +60,7 @@ const Navbar = () => {
             >
               <ShoppingCart className="w-6 h-6" />
               {cartItemCount > 0 && (
-                <span className="absolute 0 top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-orange-500 rounded-full shadow-lg">
+                <span className="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-orange-500 rounded-full shadow-lg">
                   {cartItemCount}
                 </span>
               )}
