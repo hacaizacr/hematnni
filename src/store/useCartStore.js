@@ -1,16 +1,8 @@
 import { create } from 'zustand';
-import productsData from '../data/products.json'; // Simulación de DB
+import productsData from '../data/products.json'; // Fallback local si Supabase no está disponible
+import { fetchPublicProducts } from '../lib/products';
 
-/**
- * Zustand Store for Cart and Products
- * 
- * NOTA DE ARQUITECTURA FINTECH:
- * - Actualmente fetchProducts lee del JSON local. 
- * - En el futuro, reemplazaremos la línea de carga por un fetch() a la API (Ej. Go/FastAPI).
- * - Para la sesión segura de pasarelas de pago, implementaremos middleware para que
- *   los Session Tokens JWT viajen en HTTPOnly Cookies interceptados en los requests de fetch.
- */
-const useCartStore = create((set, get) => ({
+const useCartStore = create((set) => ({
   cart: [],
   products: [],
   isLoading: false,
@@ -20,9 +12,20 @@ const useCartStore = create((set, get) => ({
   closeCart: () => set({ isCartOpen: false }),
   toggleCart: () => set((state) => ({ isCartOpen: !state.isCartOpen })),
 
-  // Obtener productos desde la fuente (API o local)
+  // Obtener productos desde Supabase (con fallback a JSON local)
   fetchProducts: async () => {
-    set({ products: productsData, isLoading: false });
+    set({ isLoading: true });
+    try {
+      const remoteProducts = await fetchPublicProducts();
+      if (remoteProducts && remoteProducts.length > 0) {
+        set({ products: remoteProducts, isLoading: false });
+        return;
+      }
+      set({ products: productsData, isLoading: false });
+    } catch (error) {
+      console.warn('No se pudo cargar el catálogo desde Supabase, usando respaldo local:', error);
+      set({ products: productsData, isLoading: false });
+    }
   },
 
   // Añadir al carrito
