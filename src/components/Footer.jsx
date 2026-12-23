@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Phone, MapPin } from 'lucide-react';
+import { MessageCircle, Phone, MapPin, Lock } from 'lucide-react';
 
 const InstagramIcon = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -132,9 +132,17 @@ const Footer = () => {
           <p className="text-center md:text-left">
             © 2026 Hematnni. Todos los derechos reservados.
           </p>
-          <div className="space-x-6 relative z-10">
+          <div className="flex items-center space-x-6 relative z-10">
             <a href="#" className="hover:text-gray-300 transition-colors">Términos</a>
             <a href="#" className="hover:text-gray-300 transition-colors">Privacidad</a>
+            <a
+              href="/admin"
+              aria-label="Acceso administrador"
+              title="Administración"
+              className="text-gray-500 hover:text-gray-200 transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </div>
