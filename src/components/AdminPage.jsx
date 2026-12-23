@@ -82,6 +82,8 @@ const AdminPage = () => {
   const [uploadingEssence, setUploadingEssence] = useState(false);
   const [mainUploadInfo, setMainUploadInfo] = useState(null);
   const [essenceUploadInfo, setEssenceUploadInfo] = useState(null);
+  const [productToDelete, setProductToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const showMessage = useCallback((type, text) => {
     setFeedback({ type, text });
@@ -377,20 +379,50 @@ const AdminPage = () => {
     }
   };
 
-  const handleDelete = async (product) => {
-    const confirmed = window.confirm(`¿Eliminar definitivamente "${product.name}"? Si solo quieres ocultarlo temporalmente, usa el botón de ojo.`);
-    if (!confirmed) return;
+  useEffect(() => {
+    if (!productToDelete || deleting) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setProductToDelete(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [productToDelete, deleting]);
 
+  const handleConfirmDelete = async () => {
+    if (!productToDelete) return;
+    setDeleting(true);
     try {
       const { error } = await supabase
         .from('products')
         .delete()
-        .eq('id', product.id);
+        .eq('id', productToDelete.id);
       if (error) throw error;
-      showMessage('success', `Producto "${product.name}" eliminado.`);
+      showMessage('success', `Producto "${productToDelete.name}" eliminado.`);
+      setProductToDelete(null);
       await loadProducts();
     } catch (error) {
-      showMessage('error', `Error eliminando "${product.name}": ${error.message}`);
+      showMessage('error', `Error eliminando "${productToDelete.name}": ${error.message}`);
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const handleHideInsteadOfDelete = async () => {
+    if (!productToDelete) return;
+    setDeleting(true);
+    try {
+      const { error } = await supabase
+        .from('products')
+        .update({ is_active: false })
+        .eq('id', productToDelete.id);
+      if (error) throw error;
+      showMessage('success', `Producto "${productToDelete.name}" ocultado de la tienda.`);
+      setProductToDelete(null);
+      await loadProducts();
+    } catch (error) {
+      showMessage('error', `Error ocultando "${productToDelete.name}": ${error.message}`);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -774,7 +806,7 @@ const AdminPage = () => {
 
                   <button
                     type="button"
-                    onClick={() => handleDelete(product)}
+                    onClick={() => setProductToDelete(product)}
                     className="p-2 rounded-lg bg-white/5 hover:bg-red-500/20 border border-white/10 text-red-400"
                     title="Eliminar"
                   >
@@ -1183,6 +1215,87 @@ const AdminPage = () => {
                 </div>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de confirmación de eliminación */}
+      {productToDelete && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => {
+            if (!deleting) setProductToDelete(null);
+          }}
+        >
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-modal-title"
+            className="w-full max-w-md bg-[#0b1120] border border-white/10 rounded-3xl p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-4 mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
+                <Trash2 className="w-5 h-5 text-red-400" />
+              </div>
+              <div className="min-w-0">
+                <h2 id="delete-modal-title" className="text-lg font-bold text-white">
+                  ¿Eliminar «{productToDelete.name}»?
+                </h2>
+                <p className="text-sm text-gray-400 mt-1 leading-relaxed">
+                  Esta acción borrará el producto definitivamente del catálogo y no se puede deshacer.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-3 rounded-2xl bg-black/30 border border-white/5 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-black/40 border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                {productToDelete.image ? (
+                  <img src={productToDelete.image} alt={productToDelete.name} className="w-full h-full object-contain p-1" />
+                ) : (
+                  <ImageIcon className="w-5 h-5 text-gray-500" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-white truncate">{productToDelete.name}</p>
+                <p className="text-xs text-gray-400">
+                  {productToDelete.puffs} · ${Number(productToDelete.price).toFixed(2)}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              {productToDelete.isActive && (
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={handleHideInsteadOfDelete}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 text-orange-300 disabled:opacity-50 transition-colors"
+                >
+                  <EyeOff className="w-4 h-4" />
+                  Ocultar en su lugar (recomendado)
+                </button>
+              )}
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={() => setProductToDelete(null)}
+                  className="flex-1 py-2.5 px-4 rounded-xl text-sm font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 disabled:opacity-50 transition-colors"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={handleConfirmDelete}
+                  className="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-500 text-white disabled:opacity-50 transition-colors shadow-lg shadow-red-600/20"
+                >
+                  {deleting ? 'Eliminando...' : 'Eliminar'}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
