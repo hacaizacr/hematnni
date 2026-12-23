@@ -787,7 +787,13 @@ const AdminPage = () => {
                       className="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-orange-500 focus:outline-none text-sm"
                     >
                       {PRODUCT_TYPES.map((type) => (
-                        <option key={type} value={type}>{type}</option>
+                        <option key={type} value={type}>
+                          {type === 'All-in-One'
+                            ? 'All-in-One (sin esencia)'
+                            : type === 'Modular (Base)'
+                              ? 'Modular (con esencia)'
+                              : 'Repuesto (solo esencia)'}
+                        </option>
                       ))}
                     </select>
                   </div>
@@ -810,6 +816,38 @@ const AdminPage = () => {
                       className="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-sm"
                     />
                   </div>
+                </div>
+
+                {/* Interruptor claro para habilitar / deshabilitar esencia */}
+                <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div>
+                    <p className="text-sm font-bold text-white">
+                      ¿Incluye opción de esencia / recarga?
+                    </p>
+                    <p className="text-xs text-gray-400 mt-0.5">
+                      Actívalo para mostrar el botón de &quot;Añadir Esencia&quot; en la tarjeta (equipo modular).
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={form.type === 'Modular (Base)'}
+                    onClick={() =>
+                      handleFieldChange(
+                        'type',
+                        form.type === 'Modular (Base)' ? 'All-in-One' : 'Modular (Base)'
+                      )
+                    }
+                    className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
+                      form.type === 'Modular (Base)' ? 'bg-orange-500' : 'bg-white/20'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                        form.type === 'Modular (Base)' ? 'translate-x-6' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
                 </div>
 
                 <div>
