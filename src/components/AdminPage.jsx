@@ -81,7 +81,7 @@ const AdminPage = () => {
   const [essenceUploadInfo, setEssenceUploadInfo] = useState(null);
   const [productToDelete, setProductToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
-  const [showGuide, setShowGuide] = useState(true);
+  const [showGuide, setShowGuide] = useState(false);
 
   const showMessage = useCallback((type, text) => {
     setFeedback({ type, text });
