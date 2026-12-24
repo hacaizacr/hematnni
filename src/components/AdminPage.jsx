@@ -15,9 +15,7 @@ import {
   X,
   Image as ImageIcon,
   Lock,
-  Layers,
-  Maximize2,
-  Scan,
+  ChevronDown,
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import {
@@ -83,6 +81,7 @@ const AdminPage = () => {
   const [essenceUploadInfo, setEssenceUploadInfo] = useState(null);
   const [productToDelete, setProductToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [showGuide, setShowGuide] = useState(true);
 
   const showMessage = useCallback((type, text) => {
     setFeedback({ type, text });
@@ -629,60 +628,118 @@ const AdminPage = () => {
           </div>
         )}
 
-        {/* Guía rápida */}
+        {/* Guía paso a paso minimalista */}
         <section className="mb-8 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                <span className="inline-block w-2 h-2 rounded-full bg-orange-400" />
-                Guía rápida para subir imágenes
-              </h2>
-              <p className="text-xs text-gray-400 mt-0.5">
-                Se comprimen y convierten a WebP automáticamente al subirlas.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setShowGuide((prev) => !prev)}
+              className="flex items-center gap-2.5 text-left group"
+              aria-expanded={showGuide}
+            >
+              <span className="inline-block w-2 h-2 rounded-full bg-orange-400 shrink-0" />
+              <div>
+                <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                  Guía para subir imágenes
+                  <ChevronDown
+                    className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
+                      showGuide ? 'rotate-180' : ''
+                    }`}
+                  />
+                </h2>
+                <p className="text-xs text-gray-400 mt-0.5">
+                  6 pasos para imágenes nítidas y sin fondo · conversión automática a WebP.
+                </p>
+              </div>
+            </button>
+
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-xs font-semibold text-orange-300">
               {products.length} {products.length === 1 ? 'producto' : 'productos'}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
-              <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
-                <Layers className="w-4 h-4 text-orange-400" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-white">Fondo transparente</p>
-                <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
-                  Sube PNG o WebP recortado, sin fondo blanco.
-                </p>
-              </div>
-            </div>
+          {showGuide && (
+            <ol className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <li className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+                <span className="font-mono text-xs font-bold text-orange-400 mt-0.5 shrink-0">01</span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Descargar imagen</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                    Busca y descarga la foto del vape desde Google.
+                  </p>
+                </div>
+              </li>
 
-            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
-              <div className="w-8 h-8 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center shrink-0">
-                <Maximize2 className="w-4 h-4 text-yellow-400" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-white">Formato cuadrado (1:1)</p>
-                <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
-                  Ideal 800×800 px o 1000×1000 px, bien centrado.
-                </p>
-              </div>
-            </div>
+              <li className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+                <span className="font-mono text-xs font-bold text-orange-400 mt-0.5 shrink-0">02</span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Subir nitidez en Upscayl</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                    Mejora la resolución y exporta en <strong className="text-gray-200">PNG</strong> para no perder calidad.
+                  </p>
+                </div>
+              </li>
 
-            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
-                <Scan className="w-4 h-4 text-amber-400" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-white">Solo el equipo</p>
-                <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">
-                  Sin precios ni textos; la tarjeta los añade sola.
-                </p>
-              </div>
-            </div>
-          </div>
+              <li className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+                <span className="font-mono text-xs font-bold text-orange-400 mt-0.5 shrink-0">03</span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Remover el fondo</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                    Usa la imagen mejorada en{' '}
+                    <a
+                      href="https://www.remove.bg/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-orange-300 hover:underline"
+                    >
+                      remove.bg
+                    </a>{' '}
+                    o Adobe Express.
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+                <span className="font-mono text-xs font-bold text-orange-400 mt-0.5 shrink-0">04</span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Centrar en Canva</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                    Lienzo <strong className="text-gray-200">1:1</strong> (800×800 o 1000×1000 px) y descarga en PNG (aunque salga con fondo blanco).
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+                <span className="font-mono text-xs font-bold text-orange-400 mt-0.5 shrink-0">05</span>
+                <div>
+                  <p className="text-xs font-semibold text-white">
+                    Limpiar fondo en{' '}
+                    <a
+                      href="https://www.photopea.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-orange-300 hover:underline"
+                    >
+                      Photopea
+                    </a>
+                  </p>
+                  <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                    Magic Wand (<strong className="text-gray-200">W</strong>) en lo blanco → <strong className="text-gray-200">Supr/Delete</strong> → <em className="not-italic text-gray-300">File → Export as → PNG</em> transparente.
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3 p-3.5 rounded-xl bg-black/30 border border-white/5">
+                <span className="font-mono text-xs font-bold text-orange-400 mt-0.5 shrink-0">06</span>
+                <div>
+                  <p className="text-xs font-semibold text-white">Subir al Panel Admin</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                    En <strong className="text-gray-200">+ Nuevo producto</strong> o editar; se comprime y convierte a <strong className="text-gray-200">WebP</strong> automáticamente.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          )}
         </section>
 
         {/* Lista de productos */}
