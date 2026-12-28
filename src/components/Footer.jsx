@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Phone, MapPin } from 'lucide-react';
+import { MessageCircle, Phone, MapPin, Lock } from 'lucide-react';
 
 const InstagramIcon = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -16,6 +16,7 @@ const FacebookIcon = ({ className }) => (
 );
 
 const Footer = () => {
+  const phoneNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '593999227426';
   return (
     <footer id="contacto" className="bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black relative overflow-hidden text-gray-300">
       
@@ -56,7 +57,7 @@ const Footer = () => {
               <a href="#" className="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
                 <FacebookIcon className="w-6 h-6" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-[#25D366] transition-colors" aria-label="WhatsApp">
+              <a href={`https://wa.me/${phoneNumber}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#25D366] transition-colors" aria-label="WhatsApp">
                 <MessageCircle className="w-6 h-6" />
               </a>
             </div>
@@ -93,7 +94,7 @@ const Footer = () => {
               <li>
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 shrink-0 text-yellow-500" />
-                  <a href="https://wa.me/593999227426" className="hover:text-white transition-colors text-lg font-medium">
+                  <a href={`https://wa.me/${phoneNumber}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-lg font-medium">
                     +593 99 922 7426
                   </a>
                 </div>
@@ -131,9 +132,17 @@ const Footer = () => {
           <p className="text-center md:text-left">
             © 2026 Hematnni. Todos los derechos reservados.
           </p>
-          <div className="space-x-6 relative z-10">
+          <div className="flex items-center space-x-6 relative z-10">
             <a href="#" className="hover:text-gray-300 transition-colors">Términos</a>
             <a href="#" className="hover:text-gray-300 transition-colors">Privacidad</a>
+            <a
+              href="/admin"
+              aria-label="Acceso administrador"
+              title="Administración"
+              className="text-gray-500 hover:text-gray-200 transition-colors"
+            >
+              <Lock className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </div>

@@ -19,25 +19,33 @@ export const wholesalePricingDB = {
 };
 
 export const getPriceForQuantity = (item, totalCartQuantity) => {
+  const qtyToEvaluate = totalCartQuantity !== undefined ? totalCartQuantity : item.quantity;
+
+  // Priorizar las escalas guardadas directamente en el producto (Supabase)
+  const hasInlineTiers =
+    item.priceTier5 != null || item.priceTier10 != null || item.priceTier30 != null;
+
+  if (hasInlineTiers) {
+    if (qtyToEvaluate >= 30 && item.priceTier30 != null) return Number(item.priceTier30);
+    if (qtyToEvaluate >= 10 && item.priceTier10 != null) return Number(item.priceTier10);
+    if (qtyToEvaluate >= 5 && item.priceTier5 != null) return Number(item.priceTier5);
+    return Number(item.price);
+  }
+
+  // Fallback legado usando wholesalePricingDB por slug
   let slug = '';
-  
-  // Determinar el slug dependiendo si es una esencia (ID generado) o un producto base (Nombre)
-  if (item.id && String(item.id).startsWith('esencia-')) {
+  if (item.slug) {
+    slug = item.slug;
+  } else if (item.id && String(item.id).startsWith('esencia-')) {
     slug = item.id;
   } else {
-    // Si es un producto base, su id en cart es numérico. Usamos el nombre para generar el slug.
     slug = item.name.toLowerCase().replace(/\s+/g, '-');
   }
 
-  // Corrección para coincidir con la base de datos entregada
   if (slug === 'rabbeats') slug = 'rab-beats';
 
   const tiers = wholesalePricingDB[slug];
-  
-  // Fallback al precio original si no existe en la BD
-  if (!tiers) return item.price;
-
-  const qtyToEvaluate = totalCartQuantity !== undefined ? totalCartQuantity : item.quantity;
+  if (!tiers) return Number(item.price);
 
   if (qtyToEvaluate >= 30) return tiers.tier30;
   if (qtyToEvaluate >= 10) return tiers.tier10;
