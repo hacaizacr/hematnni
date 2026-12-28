@@ -46,8 +46,8 @@ function App() {
     <ErrorBoundary>
       <div className="min-h-screen bg-[#070b14] text-white selection:bg-yellow-500/30">
         <Helmet>
-          <title>Hematnni | Tienda de Vapes en Quito - Delivery y Catálogo</title>
-          <meta name="description" content="Compra vapes en Quito al mejor precio. Dispositivos originales de alta gama, Lost Mary, Death Row y más. Envíos rápidos y seguros a todo Ecuador." />
+          <title>Vapes y Vapers en Quito desde $7 | Hematnni - Delivery y Mayorista</title>
+          <meta name="description" content="Tienda de vapes originales y vapers desechables en Quito (Norte, Sur y Valles). Lost Mary, Dummy Vape, WeFume, Nimbox y más. Venta unitaria y al por mayor con envío el mismo día a todo Ecuador." />
         </Helmet>
         <AgeGate />
         <Navbar />

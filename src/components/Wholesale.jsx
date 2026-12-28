@@ -34,6 +34,9 @@ const Wholesale = () => {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
             Haz crecer tu negocio con el catálogo de <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-orange-400">alta gama.</span>
           </h2>
+          <p className="mt-4 text-sm sm:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            Venta de vapes y vapers al por mayor en Quito y envíos a todo Ecuador con precios escalonados desde 10, 30 y 50 unidades.
+          </p>
         </div>
 
         {/* Grid de Beneficios */}

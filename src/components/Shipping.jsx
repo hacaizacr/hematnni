@@ -16,7 +16,7 @@ const Shipping = () => {
             Zonas de Entrega en Quito
           </h2>
           <p className="text-lg text-gray-400 leading-relaxed font-medium">
-            Coordinamos tu envío de forma rápida y segura directamente a tu ubicación.
+            Tu tienda de vapes y vapers en Quito. Coordinamos tu envío rápido y seguro directamente a tu ubicación.
           </p>
         </div>
 
@@ -27,7 +27,10 @@ const Shipping = () => {
           <div className="flex-1 flex items-center justify-between lg:flex-col lg:justify-center p-4 rounded-xl hover:bg-white/5 transition-all duration-300 group cursor-default">
             <div className="flex items-center gap-4 lg:flex-col lg:gap-5">
               <MapPin className="w-6 h-6 lg:w-8 lg:h-8 text-orange-400 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
-              <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide">Zona Norte</h3>
+              <div>
+                <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Norte</h3>
+                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Quicentro y alrededores</p>
+              </div>
             </div>
             <div className="text-right lg:text-center mt-0 lg:mt-6">
               <span className="text-sm lg:text-base text-gray-400 font-medium">Consultar tarifa</span>
@@ -38,7 +41,10 @@ const Shipping = () => {
           <div className="flex-1 flex items-center justify-between lg:flex-col lg:justify-center p-4 rounded-xl hover:bg-white/5 transition-all duration-300 group cursor-default">
             <div className="flex items-center gap-4 lg:flex-col lg:gap-5">
               <Map className="w-6 h-6 lg:w-8 lg:h-8 text-yellow-500 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
-              <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide">Zona Sur</h3>
+              <div>
+                <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Sur</h3>
+                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Quitumbe, Guamaní y más</p>
+              </div>
             </div>
             <div className="text-right lg:text-center mt-0 lg:mt-6">
               <span className="text-sm lg:text-base text-gray-400 font-medium">Consultar tarifa</span>
@@ -49,7 +55,10 @@ const Shipping = () => {
           <div className="flex-1 flex items-center justify-between lg:flex-col lg:justify-center p-4 rounded-xl hover:bg-white/5 transition-all duration-300 group cursor-default">
             <div className="flex items-center gap-4 lg:flex-col lg:gap-5">
               <Navigation className="w-6 h-6 lg:w-8 lg:h-8 text-blue-400 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
-              <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Valles</h3>
+              <div>
+                <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Valles</h3>
+                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Valle de los Chillos y Cumbayá</p>
+              </div>
             </div>
             <div className="text-right lg:text-center mt-0 lg:mt-6">
               <span className="text-sm lg:text-base text-gray-400 font-medium">Consultar tarifa</span>
