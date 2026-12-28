@@ -53,7 +53,9 @@ const Hero = () => {
               `}
             </style>
             <img 
-              src="/assets/vapes/hero-trio.webp" 
+              src="/assets/vapes/hero-trio-665.webp"
+              srcSet="/assets/vapes/hero-trio-665.webp 665w, /assets/vapes/hero-trio.webp 1200w"
+              sizes="(max-width: 640px) 448px, (max-width: 1024px) 576px, 665px"
               alt="Hematnni Premium Vapes"
               width="665"
               height="556"
