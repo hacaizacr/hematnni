@@ -40,7 +40,7 @@ const Footer = () => {
             </div>
             
             <img 
-              src="/assets/brand/logo-h.svg" 
+              src="/assets/brand/logo-h-opt.webp" 
               alt="Hematnni Logo" 
               width="200"
               height="50"

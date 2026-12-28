@@ -1,0 +1,21 @@
+{
+  "name": "Hematnni",
+  "short_name": "Hematnni",
+  "description": "Tienda de vapes premium en Quito con delivery y envíos a todo Ecuador.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

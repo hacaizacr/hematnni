@@ -5,8 +5,8 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 lg:pt-0">
       {/* Background gradients */}
-      <div className="absolute top-1/4 left-1/4 w-72 h-72 lg:w-96 lg:h-96 bg-yellow-600/20 rounded-full blur-[128px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 lg:w-96 lg:h-96 bg-orange-600/20 rounded-full blur-[128px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 lg:w-96 lg:h-96 bg-yellow-600/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 lg:w-96 lg:h-96 bg-orange-600/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Mobile: flex-col, Desktop: lg:flex-row */}
@@ -38,7 +38,7 @@ const Hero = () => {
           {/* Image/Visual Content (Abajo en móvil) */}
           <div className="flex-1 relative z-10 flex justify-center items-center h-[300px] sm:h-[400px] lg:h-[600px] w-full mt-4 lg:mt-0">
             {/* Resplandor (Glow) intenso detrás de la imagen */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 lg:w-96 lg:h-96 bg-orange-500/30 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 lg:w-96 lg:h-96 bg-orange-500/30 rounded-full blur-3xl pointer-events-none" />
             
             {/* Imagen Principal con Animación de Levitación */}
             <style>
@@ -58,7 +58,7 @@ const Hero = () => {
               width="665"
               height="556"
               fetchPriority="high"
-              className="relative z-10 w-full max-w-md lg:max-w-xl object-contain drop-shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-float-hero"
+              className="relative z-10 w-full max-w-md lg:max-w-xl object-contain drop-shadow-[0_0_24px_rgba(249,115,22,0.3)] animate-float-hero will-change-transform"
             />
           </div>
         </div>

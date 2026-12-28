@@ -18,7 +18,7 @@ const Education = () => {
         <div className="flex flex-col gap-8 lg:gap-12">
           
           {/* Feature 1: Formato All-in-One (Alineado Izquierda, Visual Derecha) */}
-          <div className="flex flex-col lg:flex-row bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl lg:rounded-[2rem] overflow-hidden group hover:bg-white/10 transition-colors duration-500">
+          <div className="flex flex-col lg:flex-row bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl lg:rounded-[2rem] overflow-hidden group hover:bg-white/10 transition-colors duration-500">
             {/* Contenido (Primero en móvil) */}
             <div className="w-full lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center relative z-10 order-1 lg:order-none">
               <div className="w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-6 lg:mb-8 group-hover:scale-110 transition-transform duration-500">
@@ -72,6 +72,7 @@ const Education = () => {
                    <img 
                      src="/assets/vapes/wefume.webp" 
                      alt="WeFume All-in-One" 
+                     loading="lazy"
                      className="w-full object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
                    />
                    
@@ -92,7 +93,7 @@ const Education = () => {
           </div>
 
           {/* Feature 2: Ecosistema Modular */}
-          <div className="flex flex-col lg:flex-row-reverse bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl lg:rounded-[2rem] overflow-hidden group hover:bg-white/10 transition-colors duration-500">
+          <div className="flex flex-col lg:flex-row-reverse bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl lg:rounded-[2rem] overflow-hidden group hover:bg-white/10 transition-colors duration-500">
             {/* Contenido (Primero en móvil) */}
             <div className="w-full lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center relative z-10 order-1 lg:order-none">
               <div className="w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-6 lg:mb-8 group-hover:scale-110 transition-transform duration-500">
@@ -142,6 +143,7 @@ const Education = () => {
                      <img 
                        src="/assets/vapes/esencia-solo-bar.webp" 
                        alt="Esencia Intercambiable" 
+                       loading="lazy"
                        className="w-full object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
                      />
                    </div>
@@ -151,6 +153,7 @@ const Education = () => {
                      <img 
                        src="/assets/vapes/solo-bar.webp" 
                        alt="Base Core Engine" 
+                       loading="lazy"
                        className="w-full object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
                      />
                      {/* Badge flotante (overlap con margen negativo) */}
