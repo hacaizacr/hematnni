@@ -24,7 +24,7 @@ const Wholesale = () => {
             <Briefcase className="w-4 h-4" /> B2B Partners
           </div>
           <img 
-            src="/assets/brand/logo-hematnni.svg" 
+            src="/assets/brand/logo-hematnni-opt.webp" 
             alt="Hematnni Logo" 
             width="112"
             height="112"
