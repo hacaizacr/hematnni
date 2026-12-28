@@ -30,9 +30,9 @@ const ProductCard = ({ product, previewMode = false }) => {
         slug: essenceId,
         name: essenceName,
         price: essencePrice,
-        priceTier5: product.essencePriceTier5 ?? null,
         priceTier10: product.essencePriceTier10 ?? null,
         priceTier30: product.essencePriceTier30 ?? null,
+        priceTier50: product.essencePriceTier50 ?? null,
         image: essenceImage,
       },
       1

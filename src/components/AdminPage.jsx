@@ -37,16 +37,16 @@ const EMPTY_FORM = {
   description: '',
   puffs: '',
   price: '',
-  priceTier5: '',
   priceTier10: '',
   priceTier30: '',
+  priceTier50: '',
   type: 'All-in-One',
   imagePlaceholder: 'gradient-black-orange',
   image: '',
   essencePrice: '8.00',
-  essencePriceTier5: '',
   essencePriceTier10: '',
   essencePriceTier30: '',
+  essencePriceTier50: '',
   essenceImage: '',
   isActive: true,
   isEquipoDisponible: true,
@@ -220,16 +220,16 @@ const AdminPage = () => {
       description: product.description || '',
       puffs: product.puffs || '',
       price: product.price != null ? String(product.price) : '',
-      priceTier5: product.priceTier5 != null ? String(product.priceTier5) : '',
       priceTier10: product.priceTier10 != null ? String(product.priceTier10) : '',
       priceTier30: product.priceTier30 != null ? String(product.priceTier30) : '',
+      priceTier50: product.priceTier50 != null ? String(product.priceTier50) : '',
       type: product.type || 'All-in-One',
       imagePlaceholder: product.imagePlaceholder || 'gradient-black-orange',
       image: product.image || '',
       essencePrice: product.essencePrice != null ? String(product.essencePrice) : '8.00',
-      essencePriceTier5: product.essencePriceTier5 != null ? String(product.essencePriceTier5) : '',
       essencePriceTier10: product.essencePriceTier10 != null ? String(product.essencePriceTier10) : '',
       essencePriceTier30: product.essencePriceTier30 != null ? String(product.essencePriceTier30) : '',
+      essencePriceTier50: product.essencePriceTier50 != null ? String(product.essencePriceTier50) : '',
       essenceImage: product.essenceImage || '',
       isActive: product.isActive !== false,
       isEquipoDisponible: product.isEquipoDisponible !== false,
@@ -784,9 +784,9 @@ const AdminPage = () => {
                     </div>
                     <p className="text-xs text-gray-400 mt-0.5 truncate">
                       {product.puffs} · <strong className="text-yellow-400">${Number(product.price).toFixed(2)}</strong>
-                      {product.priceTier5 != null && ` · 5+: $${Number(product.priceTier5).toFixed(2)}`}
                       {product.priceTier10 != null && ` · 10+: $${Number(product.priceTier10).toFixed(2)}`}
                       {product.priceTier30 != null && ` · 30+: $${Number(product.priceTier30).toFixed(2)}`}
+                      {product.priceTier50 != null && ` · 50+: $${Number(product.priceTier50).toFixed(2)}`}
                     </p>
                   </div>
                 </div>
@@ -1035,17 +1035,6 @@ const AdminPage = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-gray-400 mb-1">Mayoreo 5+</label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        value={form.priceTier5}
-                        onChange={(e) => handleFieldChange('priceTier5', e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-sm"
-                      />
-                    </div>
-                    <div>
                       <label className="block text-[11px] text-gray-400 mb-1">Mayoreo 10+</label>
                       <input
                         type="number"
@@ -1064,6 +1053,17 @@ const AdminPage = () => {
                         min="0"
                         value={form.priceTier30}
                         onChange={(e) => handleFieldChange('priceTier30', e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] text-gray-400 mb-1">Mayoreo 50+</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={form.priceTier50}
+                        onChange={(e) => handleFieldChange('priceTier50', e.target.value)}
                         className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 focus:border-orange-500 focus:outline-none text-sm"
                       />
                     </div>
@@ -1129,17 +1129,6 @@ const AdminPage = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] text-gray-400 mb-1">5+</label>
-                        <input
-                          type="number"
-                          step="0.01"
-                          min="0"
-                          value={form.essencePriceTier5}
-                          onChange={(e) => handleFieldChange('essencePriceTier5', e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm"
-                        />
-                      </div>
-                      <div>
                         <label className="block text-[11px] text-gray-400 mb-1">10+</label>
                         <input
                           type="number"
@@ -1158,6 +1147,17 @@ const AdminPage = () => {
                           min="0"
                           value={form.essencePriceTier30}
                           onChange={(e) => handleFieldChange('essencePriceTier30', e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-gray-400 mb-1">50+</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          value={form.essencePriceTier50}
+                          onChange={(e) => handleFieldChange('essencePriceTier50', e.target.value)}
                           className="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-sm"
                         />
                       </div>

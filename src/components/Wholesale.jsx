@@ -77,21 +77,21 @@ const Wholesale = () => {
               {/* Nodo 1 */}
               <div className="flex flex-col items-center relative z-10">
                 <div className="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)] mb-2" />
-                <span className="text-white font-bold text-sm">5+</span>
+                <span className="text-white font-bold text-sm">10+</span>
                 <span className="text-[10px] text-gray-500">unidades</span>
               </div>
               
               {/* Nodo 2 */}
               <div className="flex flex-col items-center relative z-10">
                 <div className="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)] mb-2" />
-                <span className="text-white font-bold text-sm">10+</span>
+                <span className="text-white font-bold text-sm">30+</span>
                 <span className="text-[10px] text-gray-500">unidades</span>
               </div>
               
               {/* Nodo 3 */}
               <div className="flex flex-col items-center relative z-10">
                 <div className="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.8)] mb-2" />
-                <span className="text-white font-bold text-sm">30+</span>
+                <span className="text-white font-bold text-sm">50+</span>
                 <span className="text-[10px] text-gray-500">unidades</span>
               </div>
             </div>
