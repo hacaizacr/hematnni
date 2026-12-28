@@ -13,9 +13,20 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Preconexión a Supabase para reducir la latencia crítica del catálogo -->
+    <link rel="preconnect" href="https://bbfvjokemtcqibbgtprw.supabase.co" crossorigin />
+
     <!-- Precarga de recursos críticos (mejora velocidad en iOS y móvil) -->
-    <link rel="preload" as="image" type="image/webp" href="/assets/brand/logo-horizontal-opt.webp" />
-    <link rel="preload" as="image" type="image/webp" href="/assets/vapes/hero-trio.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/brand/logo-horizontal-opt.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/vapes/hero-trio-665.webp"
+      imagesrcset="/assets/vapes/hero-trio-665.webp 665w, /assets/vapes/hero-trio.webp 1200w"
+      imagesizes="(max-width: 640px) 448px, (max-width: 1024px) 576px, 665px"
+      fetchpriority="high"
+    />
 
     <meta name="description" content="Tienda de vapes originales y vapers desechables en Quito (Norte, Sur y Valles). Lost Mary, Dummy Vape, WeFume, Nimbox y más. Venta unitaria y al por mayor con envío el mismo día a todo Ecuador." />
     <meta name="keywords" content="vapes quito, vapers quito, vapes al por mayor quito, tienda de vapes quito, vapes desechables, vapes originales, hematnni" />

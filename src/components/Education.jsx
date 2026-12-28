@@ -72,8 +72,10 @@ const Education = () => {
                    <img 
                      src="/assets/vapes/wefume.webp" 
                      alt="WeFume All-in-One" 
+                     width="280"
+                     height="280"
                      loading="lazy"
-                     className="w-full object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
+                     className="w-full h-auto object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
                    />
                    
                    {/* Badge: Ready to Vape */}
@@ -143,8 +145,10 @@ const Education = () => {
                      <img 
                        src="/assets/vapes/esencia-solo-bar.webp" 
                        alt="Esencia Intercambiable" 
+                       width="150"
+                       height="150"
                        loading="lazy"
-                       className="w-full object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
+                       className="w-full h-auto object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
                      />
                    </div>
 
@@ -153,8 +157,10 @@ const Education = () => {
                      <img 
                        src="/assets/vapes/solo-bar.webp" 
                        alt="Base Core Engine" 
+                       width="150"
+                       height="188"
                        loading="lazy"
-                       className="w-full object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
+                       className="w-full h-auto object-contain drop-shadow-[0_0_20px_rgba(245,158,11,0.4)] relative z-10" 
                      />
                      {/* Badge flotante (overlap con margen negativo) */}
                      <div className="relative z-20 -mt-4 bg-black/60 backdrop-blur-md border border-orange-500/50 text-orange-400 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(245,158,11,0.2)] opacity-0 animate-badge-2 whitespace-nowrap">

@@ -1,0 +1,25 @@
+# Hematnni
+
+> Tienda de vapes y vapers originales en Quito, Ecuador. Venta unitaria (desde $7) y al por mayor (10+, 30+ y 50+ unidades) con delivery el mismo día en Quito y envíos nacionales vía Servientrega. Solo para mayores de 18 años.
+
+## Información principal
+- Sitio web: https://www.hematnni.com/
+- Contacto y pedidos (WhatsApp): https://wa.me/593999227426
+- Ubicación / cobertura: Quito (Norte, Quicentro y alrededores; Sur, Quitumbe, Guamaní; Valle de los Chillos y Cumbayá) y envíos a todas las provincias del Ecuador.
+- Métodos de pago: Efectivo contra entrega en Quito y transferencias bancarias (Banco del Pichincha y Banco de Guayaquil).
+- Garantía: Equipos 100% originales sellados con código QR de verificación y garantía por defectos de fábrica.
+
+## Productos destacados
+- Equipos All-in-One y Modulares con recargas/esencias intercambiables.
+- Marcas principales: Lost Mary, Death Row, MOTI, Dummy Vape, Tyson, RabBeats, Chris Brown, Beco, Pyne Pod, Nimbox, WeFume, Solo Bar, Nevux, Elf Bar y Upends.
+- Duración: desde 5,000 hasta 40,000 puffs.
+- Precios mayoristas escalonados combinando marcas y sabores: 10+, 30+ y 50+ unidades.
+
+## Secciones de la página
+- [Catálogo](https://www.hematnni.com/#catalogo): lista de dispositivos disponibles, precios y botón para pedir por WhatsApp.
+- [Mayoristas](https://www.hematnni.com/#mayorista): información de escalas de descuento 10+, 30+ y 50+.
+- [Zonas de envío](https://www.hematnni.com/#envios): cobertura en Quito y envíos nacionales con Servientrega.
+- [Contacto](https://www.hematnni.com/#contacto): teléfono, WhatsApp y advertencia legal.
+
+## Aviso legal
+Este producto contiene nicotina. Prohibida su venta y distribución a menores de 18 años.
