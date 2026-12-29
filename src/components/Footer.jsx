@@ -1,5 +1,8 @@
 import React from 'react';
-import { MessageCircle, Phone, MapPin, Lock } from 'lucide-react';
+import { MessageCircle, Phone, MapPin, Clock, Lock } from 'lucide-react';
+import useCartStore from '../store/useCartStore';
+import { slugify } from '../lib/products';
+import { getCatalogStats } from '../utils/catalogStats';
 
 const InstagramIcon = ({ className }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -9,14 +12,20 @@ const InstagramIcon = ({ className }) => (
   </svg>
 );
 
-const FacebookIcon = ({ className }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-  </svg>
-);
-
 const Footer = () => {
   const phoneNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '593999227426';
+  const { products, navigateToProduct } = useCartStore();
+  const { minPriceLabel, maxPuffsFormatted } = getCatalogStats(products);
+  const featuredProducts = products
+    .filter((p) => p.type !== 'Repuesto' && p.isActive !== false)
+    .slice(-4);
+
+  const handleProductClick = (e, slug) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateToProduct(slug);
+  };
+
   return (
     <footer id="contacto" className="bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black relative overflow-hidden text-gray-300">
       
@@ -48,14 +57,17 @@ const Footer = () => {
               className="h-20 lg:h-24 w-auto relative z-10 mb-2 drop-shadow-sm" 
             />
             <p className="text-sm leading-relaxed text-gray-400 max-w-sm relative z-10">
-              La cúspide de la cultura del vapeo. Dispositivos de última generación, autenticidad garantizada y entregas inmediatas en la capital.
+              Tienda de vapes y vapers originales en Quito. Dispositivos de última generación desde ${minPriceLabel}, autenticidad garantizada, entregas el mismo día en Quito y envíos a todo Ecuador.
             </p>
             <div className="flex space-x-5 pt-2 relative z-10">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+              <a
+                href="https://www.instagram.com/hematnni_vapers/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors"
+                aria-label="Instagram de Hematnni (@hematnni_vapers)"
+              >
                 <InstagramIcon className="w-6 h-6" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
-                <FacebookIcon className="w-6 h-6" />
               </a>
               <a href={`https://wa.me/${phoneNumber}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#25D366] transition-colors" aria-label="WhatsApp">
                 <MessageCircle className="w-6 h-6" />
@@ -68,20 +80,31 @@ const Footer = () => {
             <div>
               <h2 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Enlaces</h2>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-yellow-500 transition-colors">Inicio</a></li>
+                <li><a href="#inicio" className="hover:text-yellow-500 transition-colors">Inicio</a></li>
                 <li><a href="#catalogo" className="hover:text-yellow-500 transition-colors">Catálogo</a></li>
+                <li><a href="#mayorista" className="hover:text-yellow-500 transition-colors">Mayoristas</a></li>
                 <li><a href="#envios" className="hover:text-yellow-500 transition-colors">Zonas de Envío</a></li>
-                <li><a href="#contacto" className="hover:text-yellow-500 transition-colors">Contacto</a></li>
+                <li><a href="#faq" className="hover:text-yellow-500 transition-colors">Preguntas Frecuentes</a></li>
               </ul>
             </div>
             
             <div>
-              <h2 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Marcas</h2>
+              <h2 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Destacados</h2>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li translate="no" className="notranslate">Pyne Pod</li>
-                <li translate="no" className="notranslate">WeFume</li>
-                <li translate="no" className="notranslate">Solobar</li>
-                <li translate="no" className="notranslate">Nevux</li>
+                {featuredProducts.map((item) => {
+                  const itemSlug = item.slug || slugify(item.name);
+                  return (
+                    <li key={item.id} translate="no" className="notranslate">
+                      <a
+                        href={`/vapes/${encodeURIComponent(itemSlug)}`}
+                        onClick={(e) => handleProductClick(e, itemSlug)}
+                        className="hover:text-yellow-500 transition-colors"
+                      >
+                        {item.name}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -104,7 +127,16 @@ const Footer = () => {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 shrink-0 text-yellow-500 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="text-gray-300 font-medium pt-0.5">Entregas en Quito y Envíos a Provincias</p>
+                    <p className="text-gray-300 font-medium pt-0.5">Delivery en Quito (Norte, Sur y Valles) y Envíos a Provincias</p>
+                  </div>
+                </div>
+              </li>
+
+              <li>
+                <div className="flex items-start gap-3">
+                  <Clock className="w-5 h-5 shrink-0 text-yellow-500 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="text-gray-300 font-medium pt-0.5">Lunes a Domingo · Atención hasta las 22:00</p>
                   </div>
                 </div>
               </li>
@@ -115,7 +147,7 @@ const Footer = () => {
               <div className="absolute -inset-1 bg-orange-500/30 blur-2xl rounded-full transition-all duration-300 group-hover:bg-orange-500/40" />
               <div className="relative bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-md text-center shadow-lg">
                 <p className="text-lg font-bold bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-                  Hasta 40,000 Puffs
+                  Hasta {maxPuffsFormatted} Puffs
                 </p>
                 <p className="text-xs font-semibold text-white/70 mt-1 uppercase tracking-widest">
                   100% Originales
@@ -133,8 +165,8 @@ const Footer = () => {
             © 2026 Hematnni. Todos los derechos reservados.
           </p>
           <div className="flex items-center space-x-6 relative z-10">
-            <a href="#" className="hover:text-gray-300 transition-colors">Términos</a>
-            <a href="#" className="hover:text-gray-300 transition-colors">Privacidad</a>
+            <a href="#faq" className="hover:text-gray-300 transition-colors">Garantía y Pagos</a>
+            <a href="#envios" className="hover:text-gray-300 transition-colors">Cobertura</a>
             <a
               href="/admin"
               aria-label="Acceso administrador"

@@ -37,13 +37,16 @@ const AgeGate = () => {
 
   return (
     <div 
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="age-gate-title"
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
       style={{ touchAction: 'none' }}
     >
       <div className="bg-white/5 border border-white/10 rounded-2xl p-8 max-w-md w-full text-center shadow-2xl backdrop-blur-md">
-        <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-yellow-500 to-orange-400 bg-clip-text text-transparent">
+        <p id="age-gate-title" className="text-3xl font-bold mb-4 bg-gradient-to-r from-yellow-500 to-orange-400 bg-clip-text text-transparent">
           Verificación de Edad
-        </h2>
+        </p>
         <p className="text-gray-300 mb-8">
           Debes ser mayor de edad para ingresar a este sitio. Al entrar, confirmas que tienes la edad legal para consumir productos de vapeo en tu país.
         </p>

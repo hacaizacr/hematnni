@@ -29,7 +29,7 @@ const Shipping = () => {
               <MapPin className="w-6 h-6 lg:w-8 lg:h-8 text-orange-400 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
               <div>
                 <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Norte</h3>
-                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Quicentro y alrededores</p>
+                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Quicentro, La Carolina, Iñaquito, El Condado, Calderón y más</p>
               </div>
             </div>
             <div className="text-right lg:text-center mt-0 lg:mt-6">
@@ -42,8 +42,8 @@ const Shipping = () => {
             <div className="flex items-center gap-4 lg:flex-col lg:gap-5">
               <Map className="w-6 h-6 lg:w-8 lg:h-8 text-yellow-500 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
               <div>
-                <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Sur</h3>
-                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Quitumbe, Guamaní y más</p>
+                <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Centro y Sur</h3>
+                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Quitumbe, El Recreo, Villaflora, Chillogallo, Guamaní y más</p>
               </div>
             </div>
             <div className="text-right lg:text-center mt-0 lg:mt-6">
@@ -57,7 +57,7 @@ const Shipping = () => {
               <Navigation className="w-6 h-6 lg:w-8 lg:h-8 text-blue-400 group-hover:scale-110 transition-transform" strokeWidth={1.5} />
               <div>
                 <h3 className="text-lg lg:text-xl font-bold text-white tracking-wide lg:text-center">Zona Valles</h3>
-                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Valle de los Chillos y Cumbayá</p>
+                <p className="text-xs text-gray-500 lg:text-center mt-0.5">Cumbayá, Tumbaco, Valle de los Chillos, San Rafael y Conocoto</p>
               </div>
             </div>
             <div className="text-right lg:text-center mt-0 lg:mt-6">

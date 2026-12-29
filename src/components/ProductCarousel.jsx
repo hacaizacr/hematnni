@@ -1,19 +1,23 @@
 import React, { useEffect } from 'react';
 import ProductCard from './ProductCard';
 import useCartStore from '../store/useCartStore';
+import { slugify } from '../lib/products';
+import { getCatalogStats } from '../utils/catalogStats';
 
-const ProductCarousel = () => {
+const ProductCarousel = ({ spotlightSlug = null }) => {
   const { products, fetchProducts, isLoading } = useCartStore();
+  const { minPriceLabel } = getCatalogStats(products);
 
   useEffect(() => {
-    // [TODO: Arquitectura Backend]
-    // Esta llamada asíncrona simulada se reemplazará por la conexión
-    // directa al servicio de backend definitivo (ej. FastAPI o Go).
-    // fetchProducts() en el store ejecutará un fetch a la API REST.
     fetchProducts();
   }, [fetchProducts]);
 
-  const displayProducts = products.filter(p => p.type !== "Repuesto" && p.isActive !== false);
+  const displayProducts = products.filter(
+    (p) =>
+      p.type !== 'Repuesto' &&
+      p.isActive !== false &&
+      (!spotlightSlug || (p.slug || slugify(p.name)).toLowerCase() !== spotlightSlug.toLowerCase())
+  );
 
   return (
     <section id="catalogo" className="py-24 relative overflow-hidden min-h-[600px]">
@@ -26,10 +30,10 @@ const ProductCarousel = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-              Nuestra Colección
+              {spotlightSlug ? 'Otros Vapes Disponibles en Quito' : 'Nuestra Colección'}
             </h2>
             <p className="mt-4 text-gray-400 max-w-xl">
-              Explora nuestra cuidada selección de dispositivos de alta gama. Calidad y rendimiento garantizados.
+              Explora nuestro catálogo actualizado de vapes desechables y modulares 100% originales en Quito. Calidad garantizada desde ${minPriceLabel} con entrega el mismo día.
             </p>
           </div>
         </div>
